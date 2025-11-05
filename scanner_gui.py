@@ -279,7 +279,7 @@ class ScannerGUI:
                 self.send_test_email(order_id, len(pressure_a))
                 
                 # Signal system monitor that test result is recorded
-                with open('/home/kw/cyl_a/test_complete.flag', 'w') as f:
+                with open('/home/kw/Desktop/newcly_a/test_complete.flag', 'w') as f:
                     f.write(order_id)
                     
             else:

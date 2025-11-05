@@ -29,9 +29,9 @@ def setup_virtual_display():
 if __name__ == "__main__":
     xvfb_process = setup_virtual_display()
     
-    # Start main application
+    # Start excel upload server
     try:
-        subprocess.run(['python3', '/home/kw/cyl_a/startup.py'])
+        subprocess.run(['python3', '/home/kw/Desktop/newcly_a/excel_upload_server.py'])
     finally:
         # Clean up
         if xvfb_process:

@@ -4,13 +4,25 @@ import subprocess
 import time
 import urllib.request
 import socket
+from datetime import datetime
+import json
+from find_external_drive import find_external_drive
 
 app = Flask(__name__)
 
 # Set the path to your external hard drive
-EXTERNAL_DRIVE_PATH = "/home/kw/cyl_a/excel_data"
+EXTERNAL_DRIVE_PATH = find_external_drive()
 
-os.makedirs(EXTERNAL_DRIVE_PATH, exist_ok=True)
+# Directory to store JSON payloads from Excel macro
+DATA_DIR = os.path.join(EXTERNAL_DRIVE_PATH, "OrderData.db")
+
+# Check if the folder exists, if not exit with error
+if not os.path.exists(DATA_DIR):
+    print("ERROR: Order data folder could not be found at", DATA_DIR)
+    exit(1)
+
+
+
 
 def check_internet_connectivity():
     """Check if we have internet connectivity by trying to reach a reliable host."""
@@ -89,6 +101,34 @@ def wait_for_wifi_connection(max_attempts=10, check_interval=5):
 
     print("❌ Failed to establish stable WiFi connection after all attempts")
     return False
+
+@app.route("/store_data", methods=["POST"])
+def store_data():
+    if not request.is_json:
+        return jsonify({"error": "Content-Type must be application/json"}), 400
+
+    data = request.get_json(silent=True) or {}
+
+    # Pick up the fields your Excel macro sends
+    payload = {
+        "orderID": data.get("orderID", ""),
+        "name": data.get("name", ""),
+        "email": data.get("email", ""),
+        "phone": data.get("phone", ""),
+        "address": data.get("address", ""),
+        "client_ip": request.remote_addr,
+        "ts": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+
+    try:
+        with open(DATA_DIR, "a", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+    return jsonify({"status": "ok", "message": "Data appended to OrderData.db"}), 200
+
 @app.route("/upload_excel", methods=["POST"])
 def upload_excel():
     if 'file' not in request.files:
@@ -102,6 +142,8 @@ def upload_excel():
         return jsonify({"message": f"File saved to {save_path}"}), 200
     return jsonify({"error": "Invalid file type"}), 400
 
+
+
 if __name__ == "__main__":
     # Ensure WiFi is connected before starting the server
     if not wait_for_wifi_connection():
@@ -114,5 +156,9 @@ if __name__ == "__main__":
     print("DEBUG: rpi-connect VNC setup complete")
 
     print("Starting Excel Upload Server on port 5000...")
+    
+    # Start monitor in background (doesn't wait)
+    subprocess.Popen(['python3', '/home/kw/Desktop/newcly_a/launch_monitor_on_port.py'])
+    
     app.run(host="0.0.0.0", port=5000)
     
