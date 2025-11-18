@@ -3,7 +3,7 @@
 
 import os
 
-FLAG_PATH = '/home/kw/cyl_a/dashboard_error.flag'
+FLAG_PATH = '/home/kw/Desktop/newcly_a/dashboard_error.flag'
 
 # Optionally, you could add more logic here to notify the monitor via IPC or other means
 # For now, just ensure the flag exists

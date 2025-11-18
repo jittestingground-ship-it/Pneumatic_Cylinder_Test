@@ -74,6 +74,12 @@ body {
 	gap: 2vw;
 	min-height: 100vh;
 	align-items: stretch;
+	background: transparent;
+}
+
+select, option {
+    color: #000 !important;
+    background: #fff !important;
 }
 
 .tables {

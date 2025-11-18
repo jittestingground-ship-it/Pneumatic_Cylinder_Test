@@ -3,37 +3,18 @@ import subprocess
 import os
 import time
 
+from autoproto import find_external_drive
+
+
+
 def setup_virtual_display():
-    """Set up virtual display for headless operation"""
-    try:
-        # Check if Xvfb is installed
-        subprocess.run(['which', 'Xvfb'], check=True, capture_output=True)
-    except subprocess.CalledProcessError:
-        print("Installing Xvfb...")
-        subprocess.run(['sudo', 'apt', 'update'], check=False)
-        subprocess.run(['sudo', 'apt', 'install', '-y', 'xvfb'], check=False)
-    
-    # Start virtual display
-    print("Starting virtual display...")
-    xvfb_process = subprocess.Popen([
-        'Xvfb', ':1', '-screen', '0', '1024x768x24'
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    
-    # Set display environment variable
-    os.environ['DISPLAY'] = ':1'
-    
-    time.sleep(2)  # Wait for Xvfb to start
-    print("Scanner Running display ready on :1")
-    return xvfb_process
+    print("Scanner Running display ready on :0")
+    external_drive_path = find_external_drive()
+    print(f"External drive found at: {external_drive_path}")
+    return external_drive_path
 
 if __name__ == "__main__":
-    xvfb_process = setup_virtual_display()
-    
-    # Start excel upload server
-    try:
-        subprocess.run(['python3', '/home/kw/Desktop/newcly_a/excel_upload_server.py'])
-    finally:
-        # Clean up
-        if xvfb_process:
-            xvfb_process.terminate()
-            print("Virtual display stopped")
+    external_drive_path = setup_virtual_display()  # Capture the returned path
+    with open('/tmp/external_drive_path.txt', 'w') as f:
+        f.write(external_drive_path)
+    subprocess.run(['python3', '/home/kw/Desktop/newcly_a/excel_upload_server.py'])

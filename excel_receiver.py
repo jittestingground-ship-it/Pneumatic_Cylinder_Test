@@ -6,7 +6,7 @@ import os
 app = Flask(__name__)
 
 # Store received data
-DATA_DIR = "/home/kw/cyl_a/excel_data"
+DATA_DIR = "/home/kw/Desktop/newcly_a/excel_data"
 if not os.path.exists(DATA_DIR):
     os.makedirs(DATA_DIR)
 

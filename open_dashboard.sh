@@ -18,20 +18,14 @@ if [ -z "$IP_ADDRESS" ]; then
 fi
 
 # Open dashboard in default browser
-DASHBOARD_URL="http://$IP_ADDRESS:5050"
+DASHBOARD_URL="http://$IP_ADDRESS:5050/dashboard"
 echo "Opening dashboard at: $DASHBOARD_URL"
 
-# Try different browser commands (prefer Chromium)
-if command -v chromium-browser >/dev/null 2>&1; then
-    chromium-browser "$DASHBOARD_URL" &
-elif command -v chromium >/dev/null 2>&1; then
-    chromium "$DASHBOARD_URL" &
-elif command -v google-chrome >/dev/null 2>&1; then
-    google-chrome "$DASHBOARD_URL" &
-elif command -v firefox >/dev/null 2>&1; then
+# Try to open with Firefox first, then fallback to xdg-open
+echo "DEBUG: IP_ADDRESS=$IP_ADDRESS"
+echo "DEBUG: DASHBOARD_URL=$DASHBOARD_URL"
+if command -v firefox >/dev/null 2>&1; then
     firefox "$DASHBOARD_URL" &
-elif command -v xdg-open >/dev/null 2>&1; then
-    xdg-open "$DASHBOARD_URL" &
 else
-    echo "No browser found. Please open: $DASHBOARD_URL"
+    xdg-open "$DASHBOARD_URL"
 fi

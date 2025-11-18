@@ -8,6 +8,7 @@
 <body>
     <div class="container">
         <div class="tables">
+                        <!--
                         <button id="capture-report-btn" style="background:#2E7D32; color:#fff; border:none; border-radius:6px; padding:8px 24px; font-size:1.1em; font-weight:bold; margin-bottom:8px; margin-top:8px; cursor:pointer;">
                                 Capture Report & Preview Email
                         </button>
@@ -25,9 +26,10 @@
                                 .catch(err => alert('Error: ' + err));
                         };
                         </script>
+                        -->
             <a href="{{ url_for('report', order_id=order[1]) }}" style="text-decoration:none;">
-                <button style="background:#9E2328; color:#000042; border:none; border-radius:6px; padding:8px 24px; font-size:1.1em; font-weight:bold; margin-bottom:16px; margin-top:8px; cursor:pointer;">
-                    View Order Report
+                <button style="background:transparent; color:#000042; border:none; border-radius:6px; padding:8px 24px; font-size:1.1em; font-weight:bold; margin-bottom:16px; margin-top:8px; cursor:pointer;">
+                    Report
                 </button>
             </a>
             <a href="{{ url_for('dashboard') }}" style="text-decoration:none;">
@@ -60,6 +62,27 @@
                     <span class="list-label">Address:</span>
                     <span class="list-value">{{ order[5] }}</span>
                 </li>
+                <li>
+                <li>
+                    <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%;">
+                        <div style="flex: 1; text-align: center;">
+                            <span class="list-label">QTY:</span>
+                            <span class="list-value">{{ order[6] }}</span>
+                        </div>
+                        <div style="flex: 1; text-align: center;">
+                            <span class="list-label">Tests:</span>
+                            <span class="list-value">
+                                <form method="get" action="{{ url_for('details', order_id=order[1]) }}" style="display:inline;">
+                                    <select name="sub_id" onchange="this.form.submit()">
+                                        {% for sub in all_sub_ids %}
+                                            <option value="{{ sub }}" {% if sub == selected_sub_id %}selected{% endif %}>{{ sub }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </form>
+                            </span>
+                        </div>
+                    </div>
+                </li>
             </ul>
             <div class="table-title">TEST RESULTS</div>
             <ul class="test-list">
@@ -67,9 +90,22 @@
                 <li><span class="list-label">{{ meta['message'] }}</span></li>
                 <li><span class="list-label">Scan barcode to run test</span></li>
                 {% else %}
+                <!--<p>DEBUG: all_sub_ids = {{ all_sub_ids }}</p>-->
+                <li>
+                    <span class="list-label">Test Pass/Fail:</span>
+                    <span class="list-value">
+                        {% if meta['test_pass_fail'] == 0 %}
+                            Pass
+                        {% elif meta['test_pass_fail'] == 1 %}
+                            Fail
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </li>
                 <li>
                     <span class="list-label">Set Pressure:</span>
-                    <span class="list-value">{{ meta['set_pressure'] }}</span>
+                    <span class="list-value">{{ meta['max_pressure'] }}</span>
                 </li>
                 <li>
                     <span class="list-label">Avg Pressure A:</span>
@@ -95,10 +131,6 @@
                     <span class="list-label">Samples:</span>
                     <span class="list-value">{{ meta['samples'] }}</span>
                 </li>
-                <li>
-                    <span class="list-label">Test Pass/Fail:</span>
-                    <span class="list-value">{{ meta['test_pass_fail'] }}</span>
-                </li>
                 {# Removed Saved At row #}
                 {% endif %}
             </ul>
@@ -121,6 +153,10 @@
                     name: 'Pressure B',
                     line: {color: '#000042', width: 4}
                 };
+                
+                var time = JSON.parse('{{ chart_data["timestamp"] | tojson | safe }}');
+                var max_time = Math.max(...time);
+
                 var layout = {
                     title: {
                         margin: { l: 40, r: 10, t: 60, b: 40 },
@@ -136,7 +172,7 @@
                     },
                     xaxis: {
                         title: {text: 'Time (s)', standoff: 40, font: {color: '#000042', size: 20,family: 'Arial', weight: 'bold'}},
-                        range: [0, 70], dtick: 5, gridcolor: 'white',
+                        range: [0, max_time+5], dtick: 5, gridcolor: 'white',
                         tickfont: {color: '#000042', size: 14, family: 'Arial'},
                         ticks: 'outside',
                         showline: true,

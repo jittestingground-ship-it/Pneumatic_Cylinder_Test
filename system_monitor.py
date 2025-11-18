@@ -79,10 +79,10 @@ class SystemMonitor:
         elapsed = current_time - self.startup_time
         
         # Check for test completion flag
-        if os.path.exists('/home/kw/cyl_a/test_complete.flag'):
+        if os.path.exists('/home/kw/Desktop/newcly_a/test_complete.flag'):
             if not self.status[5]:  # Test Result Recorded not yet marked
                 self.mark_complete(5)
-                os.remove('/home/kw/cyl_a/test_complete.flag')
+                os.remove('/home/kw/Desktop/newcly_a/test_complete.flag')
         
         # Startup sequence with delays
         # Step 0: Excel Host Ready
@@ -100,7 +100,7 @@ class SystemMonitor:
             if result == 0:
                 # Excel receiver is running, now start venv Python (autoproto.py)
                 import psutil
-                venv_python = '/home/kw/cyl_a/venv/bin/python'
+                venv_python = '/home/kw/Desktop/newcly_a/venv/bin/python'
                 found_venv = False
                 for proc in psutil.process_iter(['exe', 'cmdline']):
                     try:
@@ -112,7 +112,7 @@ class SystemMonitor:
                 idx = PROCESS_LABELS.index("Virtual Environment Started")
                 if not found_venv:
                     try:
-                        p = subprocess.Popen([venv_python, 'autoproto.py'], cwd='/home/kw/cyl_a')
+                        p = subprocess.Popen([venv_python, 'autoproto.py'], cwd='/home/kw/Desktop/newcly_a')
                         self.processes.append(p)
                     except:
                         pass
@@ -144,7 +144,7 @@ class SystemMonitor:
             self.startup_step = 3
         elif self.startup_step == 3 and elapsed > 8:  # Scanner Ready
             try:
-                p = subprocess.Popen(['./venv/bin/python', 'scanner_gui.py'], cwd='/home/kw/cyl_a')
+                p = subprocess.Popen(['./venv/bin/python', 'scanner_gui.py'], cwd='/home/kw/Desktop/newcly_a')
                 self.processes.append(p)
                 self.mark_complete(3)
             except:

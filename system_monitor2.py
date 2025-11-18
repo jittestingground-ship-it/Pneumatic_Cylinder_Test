@@ -63,10 +63,10 @@ class SystemMonitor:
 		elapsed = current_time - self.startup_time
         
 		# Check for test completion flag
-		if os.path.exists('/home/kw/cyl_a/test_complete.flag'):
+		if os.path.exists('/home/kw/Desktop/newcly_a/test_complete.flag'):
 			if not self.status[5]:  # Test Result Recorded not yet marked
 				self.mark_complete(5)
-				os.remove('/home/kw/cyl_a/test_complete.flag')
+				os.remove('/home/kw/Desktop/newcly_a/test_complete.flag')
         
 		# Startup sequence with delays
 		if self.startup_step == 0 and elapsed > 2:  # Excel Host Ready
@@ -77,7 +77,7 @@ class SystemMonitor:
 			self.startup_step = 2
 		elif self.startup_step == 2 and elapsed > 6:  # Dashboard Running
 			try:
-				p = subprocess.Popen(['./venv/bin/python', 'autoproto.py'], cwd='/home/kw/cyl_a')
+				p = subprocess.Popen(['./venv/bin/python', 'autoproto.py'], cwd='/home/kw/Desktop/newcly_a')
 				self.processes.append(p)
 				self.mark_complete(2)
 			except:
@@ -85,7 +85,7 @@ class SystemMonitor:
 			self.startup_step = 3
 		elif self.startup_step == 3 and elapsed > 8:  # Scanner Ready
 			try:
-				p = subprocess.Popen(['./venv/bin/python', 'scanner_gui.py'], cwd='/home/kw/cyl_a')
+				p = subprocess.Popen(['./venv/bin/python', 'scanner_gui.py'], cwd='/home/kw/Desktop/newcly_a')
 				self.processes.append(p)
 				self.mark_complete(3)
 			except:

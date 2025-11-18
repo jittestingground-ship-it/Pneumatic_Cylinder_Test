@@ -6,15 +6,22 @@ import urllib.request
 import socket
 from datetime import datetime
 import json
-from find_external_drive import find_external_drive
+from autoproto import find_external_drive  # Import the function from autoproto.py
 
 app = Flask(__name__)
 
-# Set the path to your external hard drive
+# Find external drive the same way autoproto.py does
 EXTERNAL_DRIVE_PATH = find_external_drive()
 
-# Directory to store JSON payloads from Excel macro
-DATA_DIR = os.path.join(EXTERNAL_DRIVE_PATH, "OrderData.db")
+# Check if we got a valid path (not None or fallback)
+if EXTERNAL_DRIVE_PATH is None:
+    print("Error can not find External drive")
+    exit(1)
+
+
+    
+
+DATA_DIR = EXTERNAL_DRIVE_PATH
 
 # Check if the folder exists, if not exit with error
 if not os.path.exists(DATA_DIR):
@@ -102,32 +109,85 @@ def wait_for_wifi_connection(max_attempts=10, check_interval=5):
     print("❌ Failed to establish stable WiFi connection after all attempts")
     return False
 
-@app.route("/store_data", methods=["POST"])
+@app.route("/store_data", methods=["GET", "POST"])
 def store_data():
-    if not request.is_json:
-        return jsonify({"error": "Content-Type must be application/json"}), 400
-
-    data = request.get_json(silent=True) or {}
-
-    # Pick up the fields your Excel macro sends
-    payload = {
-        "orderID": data.get("orderID", ""),
-        "name": data.get("name", ""),
-        "email": data.get("email", ""),
-        "phone": data.get("phone", ""),
-        "address": data.get("address", ""),
-        "client_ip": request.remote_addr,
-        "ts": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-    }
-
     try:
-        with open(DATA_DIR, "a", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500
+        if request.method == "GET":
+            return jsonify({"status": "Ready to receive Excel data", "port": 5000})
 
-    return jsonify({"status": "ok", "message": "Data appended to OrderData.db"}), 200
+        # --- Handle POST data from Excel ---
+        data = request.get_json()
+        if not data:
+            return jsonify({"status": "No data received"}), 400
+
+        import sqlite3
+
+        # Path to the existing database on the external drive
+        DB_PATH = os.path.join(EXTERNAL_DRIVE_PATH, "OrderData.db")
+
+        # ✅ Check if the database file exists
+        if not os.path.exists(DB_PATH):
+            error_msg = f"❌ Database file not found at: {DB_PATH}"
+            print(error_msg)
+            return jsonify({"status": "error", "message": error_msg}), 500
+
+        # ✅ Connect to the existing database
+        conn = sqlite3.connect(DB_PATH)
+        c = conn.cursor()
+
+        # ✅ Check if the 'orders' table exists
+        c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='orders';")
+        table_exists = c.fetchone()
+        if not table_exists:
+            conn.close()
+            error_msg = "❌ Table 'orders' does not exist in the database."
+            print(error_msg)
+            return jsonify({"status": "error", "message": error_msg}), 500
+
+        # ✅ Try to insert new Excel data
+        try:
+            c.execute("""
+                INSERT INTO orders (orderID, name, email, phone, address, QTY, client_ip, ts)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                data.get("orderID", ""),
+                data.get("name", ""),
+                data.get("email", ""),
+                data.get("phone", ""),
+                data.get("address", ""),
+                data.get("QTY", ""),
+                request.remote_addr,
+                datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            ))
+
+            conn.commit()
+            print(f"✅ New order saved to database: {data.get('orderID', '(no ID)')}")
+            return jsonify({
+                "status": "success",
+                "message": "Data saved to existing OrderData.db"
+            }), 200
+
+        except Exception as insert_error:
+            conn.rollback()
+            error_msg = f"❌ Error inserting data: {insert_error}"
+            print(error_msg)
+            return jsonify({"status": "error", "message": error_msg}), 500
+
+        finally:
+            conn.close()
+
+    except Exception as e:
+        print("❌ Unexpected error:", e)
+        return jsonify({"status": "Error", "error": str(e)}), 500
+
+
+    
+@app.route("/")
+def index():
+    return jsonify({"service": "Excel Upload Server", "port": 5000})
+
+
+
 
 @app.route("/upload_excel", methods=["POST"])
 def upload_excel():

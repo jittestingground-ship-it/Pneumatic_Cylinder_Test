@@ -4,6 +4,7 @@ from email.message import EmailMessage
 import os
 from playwright.sync_api import sync_playwright
 import io
+from autoproto import EXT_DRIVE
 
 app = Flask(__name__)
 
@@ -43,7 +44,7 @@ def capture_report():
     if data_dir and os.path.exists(data_dir):
         save_dir = data_dir
     else:
-        save_dir = os.path.dirname(os.path.abspath(__file__))
+        save_dir = os.path.join(EXT_DRIVE) or os.path.dirname(os.path.abspath(__file__)), 'report_images')
     img_path = os.path.join(save_dir, f"{order_id}.jpg")
     if os.path.exists(img_path):
         import time
@@ -79,10 +80,6 @@ def send_report_email(img_bytes, order_id):
             s.send_message(msg)
     except Exception as e:
         print(f"Error sending email: {e}")
-def find_external_drive():
-    # On Linux, external drives are usually mounted under /mnt or /media
-    # This function is now unused, but kept for compatibility
-    return os.path.dirname(os.path.abspath(__file__))
 
 
 def main():
@@ -95,7 +92,7 @@ def main():
     if len(sys.argv) > 3:
         save_dir = sys.argv[3]
     else:
-        save_dir = os.path.dirname(os.path.abspath(__file__))
+        save_dir = os.path.join(find_external_drive() or os.path.dirname(os.path.abspath(__file__)), 'report_images')
     img_path = os.path.join(save_dir, f"{order_id}.jpg")
     try:
         import time

@@ -10,3 +10,5 @@ __pycache__/
 .vscode/
 # OS
 Thumbs.db
+*copy*
+*110525406*

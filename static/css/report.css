@@ -1,6 +1,102 @@
 
+
+@media print {
+	.tables-wrapper {
+		width: 60% !important;
+		max-width: 60vw !important;
+		min-width: 100px !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+	}
+}
+@media print {
+	.tables, .tables-wrapper, .table-title {
+		margin-left: -2vw !important;
+		padding-left: 0 !important;
+	}
+}
+@media print {
+	body, .print-group {
+		width: 100vw !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	h1 {
+		text-align: center !important;
+		margin: 0 !important;
+		width: 100% !important;
+		display: block !important;
+	}
+}
+@media print {
+	body, .print-group {
+		width: 100vw !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	h1 {
+		text-align: center !important;
+		margin: 0 !important;
+		width: 100% !important;
+		display: block !important;
+	}
+}
+@media print {
+	.print-group {
+		page-break-inside: avoid;
+		break-inside: avoid;
+	}
+}
+@media print {
+	.tables {
+		
+		
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		table-layout: auto !important;
+	}
+	.info-table, .test-table {
+		width: 50% !important;
+		max-width: 70vw !important;
+		min-width: 100px !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+		table-layout: auto !important;
+	}
+	.info-table td, .test-table td {
+		max-width: none !important;
+		
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: initial !important;
+		padding-left: 2px !important;
+		padding-right: 2px !important;
+		text-align: center !important;
+	}
+}
+
+
+
+
+
+
+@media print {
+	.chart, .chart-wrapper {
+		margin-left: -12vw !important;
+		padding-left: 0 !important;
+	}
+}
+@media print {
+	.tables-wrapper {
+		margin-top: 0 !important;
+		padding-top: 0 !important;
+	}
+}
+
+
+
 html, body {
-	height: 100%;
+	height: 100vh;
 	margin: 0;
 	padding: 0;
 	border: none;
@@ -17,13 +113,19 @@ h1, h2, h3, p {
 }
 
 .tables-wrapper {
-	background: transparent;
+	background: transparent;          /* light blue */
 	border-radius: 8px;
-	padding: 0.3vw 0.5vw; /* reduced padding for better fit */
+	padding-top: 0.0vw; /* reduced padding for better fit */
+	padding-bottom: 0.2vw;
+	padding-left: 0.4vw;
+	padding-right: 0.4vw;
+	
+	
 	align-self: flex-end;
-	width: 100%;
+	width: 75%;
 	max-width: 100%;
 	height: auto;
+	margin-top: -0.5vh;
 }
 
 .tables, .chart, .tables-wrapper, .chart-wrapper {
@@ -33,9 +135,9 @@ h1, h2, h3, p {
 }
 
 .chart-wrapper {
-	background: transparent;
+	background: transparent;        /* light blue */
 	border-radius: 8px;
-	padding: 0.3vw 0.5vw; /* reduced padding for better fit */
+	padding: 0.3vw 0.5vw; /* restored original padding */
 	width: 100%;
 	min-width: 10vw;
 	max-width: 100%;
@@ -63,11 +165,11 @@ h1, h2, h3, p {
 .order-list {
 	list-style: none;
 	padding: 0;
-	margin: 0 0 18px 0;
+	margin: -10vh 0 13px 0;
 	border-radius: 8px;
 	justify-content: center;
 	width: 100%;
-	/* background-color: purple; */
+	 background-color: transparent; 
 }
 
 
@@ -90,8 +192,9 @@ h1, h2, h3, p {
 	justify-content: space-between;
 	align-items: center;
 	font-size: 16px;
-	/* background-color: blue; */
+	/* background-color: ; */
 	width: 100%
+	
 }
 
 /* Column layout inside order-list */
@@ -204,7 +307,7 @@ body {
 	min-height: calc(100dvh - 80px); /* ✅ fits on screen minus header */
 	padding: 1vh 0;
 	box-sizing: border-box;
-	/*background-color: green;*/
+	background-color: transparent;
 }
 
 /* Tables section */
@@ -223,18 +326,18 @@ body {
 	box-sizing: border-box;
 	margin-left: 2vw;
 	background-color: transparent;
+
 }
 
 .tables-wrapper {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-top: 10vh;
-  /*background-color: orange;*/
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-  
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-top: 0;
+	background-color: transparent;
+	width: 80%;
+	margin-left: auto;
+	margin-right: auto;
 }
 
 /* Section titles */
@@ -362,4 +465,11 @@ body {
 h1 {
   padding-top: 30px;
   padding-bottom: 10px;
+  background-color: transparent;
+  width: 100vw
+}
+@media print {
+  .test-status, .pass-status {
+    color: #000 !important; /* or any color you want */
+  }
 }

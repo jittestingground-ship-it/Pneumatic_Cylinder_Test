@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">
+</head>
+<body>
+  <div id="header-preview" style="width:100%; height:110px; overflow:hidden;">
+    {% include 'header_editor/email_header.html' %}
+  </div>
+
+  <!-- New minimal controls outside editor-ui -->
+  <!-- Only the new mini-controls-group remains below header preview -->
+    <!-- Mini controls moved up just below header preview -->
+  <div id="mini-controls-group" style="display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:7em; width:100vw; margin-left:auto; margin-right:auto;">
+  <div style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:0.7em; margin-bottom:2.2em; margin-left:20px;">
+  <button id="mini-choose-image" type="button" style="font-size:1em; padding:0.3em 1.5em; border-radius:2em; color:#000042; display:block; margin-left:auto; margin-right:auto;">Choose Image</button>
+  <button id="mini-upload-image" type="button" class="mini-set-btn">SET</button>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center;">
+  <div style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:0.7em; width:100%; margin-left:20px;">
+            <button id="mini-choose-link" type="button" style="font-size:1em; padding:0.3em 1.5em; border-radius:2em; color:#000042; display:block; margin-left:auto; margin-right:auto;">Choose Link</button>
+          <button id="mini-save-link" type="button" class="mini-set-btn mini-set-link-btn">SET</button>
+        </div>
+        <div style="display:flex; justify-content:center; width:100%;">
+          <input type="text" id="mini-promo-link" value="{{ config['promo_link'] }}" style="min-width:120px; max-width:90vw; border-radius:2em; font-size:1.01em; padding:0.45em 1.2em; margin-top:0.7em; display:none; text-align:center;">
+        </div>
+  <script>
+    // Dynamically resize mini-promo-link input to fit content and center it
+    const miniPromoLink = document.getElementById('mini-promo-link');
+    function resizeMiniPromoLink() {
+      if (!miniPromoLink) return;
+      miniPromoLink.style.width = '120px'; // reset to minimum
+      // Use scrollWidth to fit content, but cap at 90vw
+      let newWidth = Math.max(120, Math.min(miniPromoLink.scrollWidth + 24, window.innerWidth * 0.9));
+      miniPromoLink.style.width = newWidth + 'px';
+    }
+    if (miniPromoLink) {
+      miniPromoLink.addEventListener('input', resizeMiniPromoLink);
+      // Initial resize on show
+      miniPromoLink.addEventListener('focus', resizeMiniPromoLink);
+      // Resize on page load (if visible)
+      window.addEventListener('DOMContentLoaded', resizeMiniPromoLink);
+    }
+  </script>
+      </div>
+    </div>
+    <div style="position:fixed; left:0; right:0; bottom:4vh; display:flex; flex-direction:row; align-items:center; justify-content:center; z-index:1000;">
+      <span style="font-size:1.3em; font-weight:600; letter-spacing:0.02em;">Promo Size: <span id="mini-promo-size">{{ config['promo_size']['width'] }} x {{ config['promo_size']['height'] }}</span></span>
+      <select id="mini-promo-size-unit" style="margin-left:14px; font-size:1em; padding:0.18em 0.8em; border-radius:1.2em; font-weight:600; min-width:2em; height:1.5em; text-align-last:center; text-align:center;">
+        <option value="px" style="font-family:'Outfit',sans-serif; font-weight:700; text-align:center; font-size:0.95em;">px</option>
+        <option value="%" style="font-family:'Outfit',sans-serif; font-weight:700; text-align:center; font-size:0.95em;">%</option>
+        <option value="vwvh" style="font-family:'Outfit',sans-serif; font-weight:700; text-align:center; font-size:0.95em;">vw/vh</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="editor-ui" style="display:none;">
+    <!-- Arrow Movement Control -->
+    <h2>Move Logo/Promo</h2>
+    <div id="arrow-controls">
+      <img src="{{ url_for('static', filename='images/arrow_cluster.png') }}" id="arrow-cluster" alt="Move Arrows">
+      <div id="arrow-overlay">
+        <!-- JS will create invisible buttons for each arrow -->
+      </div>
+      <label for="move-by">Move By:</label>
+      <select id="move-by">
+        <option value="1">1px</option>
+        <option value="5">5px</option>
+        <option value="10">10px</option>
+        <option value="20">20px</option>
+      </select>
+      <select id="move-target">
+        <option value="logo">Logo</option>
+        <option value="promo">Promo</option>
+      </select>
+    </div>
+    <!-- Background Color Editor -->
+    <h2>Background Color</h2>
+    <button id="bg-color-btn">Change B.G. Color</button>
+    <div id="bg-color-panel" style="display:none;">
+      <label><input type="radio" name="bg-target" value="header" checked> Entire Header</label>
+      <label><input type="radio" name="bg-target" value="logo"> Logo Column</label>
+      <label><input type="radio" name="bg-target" value="promo"> Promo Column</label>
+      <br>
+      <input type="text" id="color-hex" value="#000042" maxlength="7">
+      <input type="color" id="color-picker" value="#000042">
+      <button id="apply-color">Apply Color</button>
+    </div>
+    <!-- Promo Image Upload -->
+    <h2>Promo Image</h2>
+    <div class="promo-upload-ui">
+      <div class="promo-upload-modal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; width:100vw; position:fixed; top:0; left:0; background:rgba(255,255,255,0.95); z-index:9998;">
+        <input type="file" id="promo-upload" name="promo_image" accept="image/*" style="display:none;" tabindex="-1">
+        <button id="custom-choose-image" class="file-upload-btn form-btn custom-choose-image" type="button" style="width:60vw; max-width:600px; display:block; text-align:center; margin:12px 0; position:relative; z-index:9999; font-size:2em; padding:1em 0;">Choose image</button>
+        <button id="custom-upload-image" class="upload-btn form-btn custom-upload-image" type="button" style="margin-top:16px;">SET NEW IMAGE</button>
+      </div>
+    </div>
+   
+    <!-- Promo Link Editor -->
+    <h2>Promo Link</h2>
+    <input type="text" id="promo-link" value="{{ config['promo_link'] }}" style="width:300px;">
+    <button id="save-link">Save Link</button>
+    <!-- Promo Image Dimension Display -->
+    <h2>Promo Image Size</h2>
+    <div id="promo-size-display">
+      Promo Image Size:
+      <select id="promo-size-unit">
+        <option value="px">px</option>
+        <option value="%">%</option>
+        <option value="vw">vw</option>
+        <option value="vh">vh</option>
+      </select>
+      <span id="promo-size-values">{{ config['promo_size']['width'] }} x {{ config['promo_size']['height'] }}</span>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+  <script>
+    // Show link input when Choose Link is clicked
+    const miniChooseLinkBtn = document.getElementById('mini-choose-link');
+    const miniLinkInputBox = document.getElementById('mini-promo-link');
+    if (miniChooseLinkBtn && miniLinkInputBox) {
+      miniChooseLinkBtn.addEventListener('click', function() {
+        miniLinkInputBox.style.display = miniLinkInputBox.style.display === 'none' ? 'block' : 'none';
+        if (miniLinkInputBox.style.display === 'block') {
+          miniLinkInputBox.focus();
+        }
+      });
+    }
+    // Mini promo size unit selector proxies to hidden editor-ui unit selector only
+    const miniUnitSelect = document.getElementById('mini-promo-size-unit');
+    const hiddenUnitSelect = document.getElementById('promo-size-unit');
+    const miniSizeDisplay = document.getElementById('mini-promo-size');
+    const hiddenSizeDisplay = document.getElementById('promo-size-values');
+    if (miniUnitSelect && hiddenUnitSelect && miniSizeDisplay && hiddenSizeDisplay) {
+      // Sync initial value
+      function getPxValues(str) {
+        const match = str.match(/(\d+)\s*[xX]\s*(\d+)/);
+        if (match) {
+          return { width: parseInt(match[1], 10), height: parseInt(match[2], 10) };
+        }
+        return { width: 1280, height: 150 };
+      }
+      function updateMiniDisplay(unit) {
+        let pxText = hiddenSizeDisplay ? (hiddenSizeDisplay.getAttribute('data-px') || hiddenSizeDisplay.textContent) : miniSizeDisplay.textContent;
+        const { width, height } = getPxValues(pxText);
+        let displayText = '';
+        if (unit === 'px') {
+          displayText = `${width} x ${height} px`;
+        } else if (unit === '%') {
+          // Show width as 100%, height as percent of width to keep aspect ratio
+          const percent = ((height/width)*100).toFixed(2);
+          displayText = `100% x ${percent}%`;
+        } else if (unit === 'vwvh') {
+          // Show both vw and vh in a single cell
+          const vw = (width/1280*100).toFixed(2);
+          const vh = (height/720*100).toFixed(2);
+          displayText = `${vw}vw / ${vh}vh`;
+        }
+        miniSizeDisplay.textContent = displayText;
+      }
+      // Set initial value and display
+      miniUnitSelect.value = hiddenUnitSelect.value === 'vw' || hiddenUnitSelect.value === 'vh' ? 'vwvh' : hiddenUnitSelect.value;
+      updateMiniDisplay(miniUnitSelect.value);
+      // When mini changes, update hidden and display
+      miniUnitSelect.addEventListener('change', function() {
+        // Proxy to hidden: if vwvh, default to vw for hidden
+        hiddenUnitSelect.value = miniUnitSelect.value === 'vwvh' ? 'vw' : miniUnitSelect.value;
+        hiddenUnitSelect.dispatchEvent(new Event('change', {bubbles:true}));
+        updateMiniDisplay(miniUnitSelect.value);
+      });
+      // When hidden changes, update mini and display
+      hiddenUnitSelect.addEventListener('change', function() {
+        miniUnitSelect.value = hiddenUnitSelect.value === 'vw' || hiddenUnitSelect.value === 'vh' ? 'vwvh' : hiddenUnitSelect.value;
+        updateMiniDisplay(miniUnitSelect.value);
+      });
+      // Initial sync
+      updateMiniDisplay(miniUnitSelect.value);
+    }
+    // Mini controls logic wired to hidden editor-ui controls
+    // Promo image upload
+    const miniChooseBtn = document.getElementById('mini-choose-image');
+    const miniUploadBtn = document.getElementById('mini-upload-image');
+    const hiddenFileInput = document.getElementById('promo-upload');
+    const hiddenChooseBtn = document.getElementById('custom-choose-image');
+    const hiddenUploadBtn = document.getElementById('custom-upload-image');
+    miniChooseBtn.addEventListener('click', function() {
+      // Directly trigger the hidden editor-ui file input
+      hiddenFileInput.click();
+    });
+    miniUploadBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      // Proxy click to hidden upload button in editor-ui
+      if (hiddenUploadBtn) {
+        hiddenUploadBtn.click();
+        // After a short delay, update only the promo image src (not the whole preview)
+        setTimeout(function() {
+          var promoImg = document.getElementById('promo-img');
+          if (promoImg) {
+            promoImg.src = '/static/promos/current_promo.png?v=' + Date.now();
+          }
+        }, 1200); // 1.2s delay to allow upload to complete
+      }
+  });
+
+    // Promo link
+    const miniLinkInput = document.getElementById('mini-promo-link');
+    const miniSaveLinkBtn = document.getElementById('mini-save-link');
+    const hiddenLinkInput = document.getElementById('promo-link');
+    const hiddenSaveLinkBtn = document.getElementById('save-link');
+    miniLinkInput.addEventListener('input', function() {
+      hiddenLinkInput.value = miniLinkInput.value;
+      hiddenLinkInput.dispatchEvent(new Event('input', {bubbles:true}));
+    });
+    miniSaveLinkBtn.addEventListener('click', function() {
+      hiddenSaveLinkBtn.click();
+      // Hide the input box after saving
+      if (miniLinkInput) {
+        miniLinkInput.style.display = 'none';
+      }
+    });
+  </script>
+  <script>
+    // Update filename display when a new file is chosen
+    fileInput.addEventListener('change', function() {
+      selectedFile = fileInput.files[0] || null;
+      const filenameBox = document.getElementById('current-promo-filename');
+      if (selectedFile) {
+        filenameBox.value = selectedFile.name;
+      } else {
+        filenameBox.value = "{{ config['promo_image'].split('/')[-1] if config['promo_image'] else '' }}";
+      }
+    });
+  </script>
+  <style>
+    /* Robustly hide the file input so browser default 'Choose file' never appears */
+    #promo-upload {
+      position: absolute !important;
+      left: -9999px !important;
+      opacity: 0 !important;
+      width: 1px !important;
+      height: 1px !important;
+      pointer-events: none !important;
+      display: none !important;
+    }
+  </style>
+    <style>
+      /* Make the image inside the header preview always fit the header height */
+      #header-preview img {
+        max-height: 100% !important;
+        width: auto !important;
+        height: 100% !important;
+        display: block;
+        object-fit: contain;
+      }
+      #header-preview table {
+        height: 100% !important;
+        max-height: 100% !important;
+      }
+    </style>
+  <script>
+    // AJAX promo image upload logic (no form)
+    const chooseBtn = document.getElementById('custom-choose-image');
+    const uploadBtn = document.getElementById('custom-upload-image');
+    const fileInput = document.getElementById('promo-upload');
+    let selectedFile = null;
+
+    chooseBtn.addEventListener('click', function() {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function() {
+      selectedFile = fileInput.files[0] || null;
+    });
+
+    uploadBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (!selectedFile) {
+        alert('Please choose an image first.');
+        return;
+      }
+      const formData = new FormData();
+      formData.append('promo_image', selectedFile);
+      fetch('/header_editor/upload_promo', {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.status === 'ok') {
+          // Only update the promo image src, not the whole preview
+          var promoImg = document.getElementById('promo-img');
+          if (promoImg) {
+            promoImg.src = '/static/promos/current_promo.png?v=' + Date.now();
+          }
+        } else {
+          alert('Upload failed: ' + (data.error || 'Unknown error'));
+        }
+      })
+      .catch(() => alert('Upload failed.'));
+    });
+  </script>
+</body>
+</html>

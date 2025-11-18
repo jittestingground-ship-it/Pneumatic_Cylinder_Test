@@ -2,7 +2,7 @@ import h5py
 import numpy as np
 import os
 
-def get_test_pass_fail(order_id, data_dir="/home/kw/cyl_a/test_data"):
+def get_test_pass_fail(order_id, data_dir="/home/kw/Desktop/newcly_a/test_data"):
     # Find the latest HDF5 file for the order
     files = [f for f in os.listdir(data_dir) if f.startswith(order_id) and f.endswith('.h5')]
     if not files:

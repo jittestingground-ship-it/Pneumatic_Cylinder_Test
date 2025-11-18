@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Header Editor
+Comment=Open the Header Promotions Updater in your browser
+Exec=xdg-open http://localhost:5050/header_promotions_updater
+Icon=web-browser
+Terminal=false
+Categories=Utility;WebDevelopment;

@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Order Details</title>
+    <head></head>
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
 </head>
 <body>
-    <h1 style="text-align:center; color:#000042; margin-top:8px; font-size:2.2em; font-weight:bold;">Order ID: {{ order[1] }}</h1>
-    <div class="container">
-        <div class="tables">
-            <div class="tables-wrapper">
+    <div class="print-group">
+        <h1 style="text-align:center; color:#000042; margin-top:8px; font-size:2.2em; font-weight:bold;">Order ID: {{ order[1] }}</h1>
+        <div class="container">
+            <div class="tables">
+                <div class="tables-wrapper">
                 <div class="table-title"></div>
                 <ul class="order-list">
                     <li>
-                        <span class="list-label">ORDER ID</span>
+                        <span class="list-label">ORDER ID:</span>
                         <span class="list-value">{{ order[1] }}</span>
                     </li>
                     <li>
-                        <span class="list-label">CUSTOMER</span>
+                        <span class="list-label">CUSTOMER:</span>
                         <span class="list-value">{{ order[2] }}</span>
                 </ul>
                 <div class="table-title1">Test Data</div>
@@ -27,32 +28,31 @@
                     <li><span class="list-label">Scan barcode to run test</span></li>
                     {% else %}
                     <li>
-                        <span class="list-label">Pass Fail:</span>
-                        <span class="list-value">{{ meta['test_pass_fail'] }}</span>
+                        <span class="list-label">Test Status:</span>
+                        <span class="list-value">
+                            {% if meta['test_pass_fail'] == 0 %}
+                                Pass
+                            {% elif meta['test_pass_fail'] == 1 %}
+                                Fail
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </span>
                     </li>
+                   
+                   
                     <li>
-                        <span class="list-label">AVG (psi) A:</span>
-                        <span class="list-value">{{ '%.2f' % meta['avg_pressure_a'] if meta['avg_pressure_a'] is not none else '' }}</span>
+                        <span class="list-label">Test Pressure:</span>
+                        <span class="list-value">{{ meta['max_pressure'] }}</span>
                     </li>
-                    <li>
-                        <span class="list-label">AVG (psi) B:</span>
-                        <span class="list-value">{{ '%.2f' % meta['avg_pressure_b'] if meta['avg_pressure_b'] is not none else '' }}</span>
-                    </li>
-                    <li>
-                        <span class="list-label">Set Pressure:</span>
-                        <span class="list-value">{{ '%.2f' % meta['set_pressure'] if meta['set_pressure'] is not none else '' }}</span>
-                    </li>
-                    <li>
-                        <span class="list-label">Max Leak PSI:</span>
-                        <span class="list-value">{{ '%.2f' % meta['max_leak_pressure'] if meta['max_leak_pressure'] is not none else '' }}</span>
-                    </li>
+                   
                     {# Removed Saved At row #}
                     {% endif %}
                 </ul>
             </div>
         </div>
         <div class="chart">
-            <div class="chart-wrapper">
+        <div class="chart-wrapper">
                 {% if chart_data["timestamp"] %}
                 <div id="pressure_chart"></div>
                 <script>
@@ -70,6 +70,10 @@
                         name: 'Pressure B',
                         line: {color: '#000042', width: 4}
                     };
+
+                    var time = JSON.parse('{{ chart_data["timestamp"] | tojson | safe }}');
+                    var max_time = Math.max(...time);
+
                     var layout = {
                         title: {
                             margin: { l: 20, r: 10, t: 24, b: 24 },
@@ -85,7 +89,7 @@
                         },
                         xaxis: {
                             title: {text: 'Time (s)', standoff: 40, font: {color: '#000042', size: 20,family: 'Arial', weight: 'bold'}},
-                            range: [0, 70], dtick: 5, gridcolor: 'white',
+                            range: [0, max_time+5], dtick: 5, gridcolor: 'white',
                             tickfont: {color: '#000042', size: 14, family: 'Arial'},
                             ticks: 'outside',
                             showline: true,
@@ -126,6 +130,7 @@
                 {% endif %}
             </div>
         </div>
+    </div>
     </div>
 </body>
 </html>

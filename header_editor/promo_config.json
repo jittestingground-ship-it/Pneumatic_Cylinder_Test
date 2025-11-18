@@ -1,0 +1,20 @@
+{
+  "header_bg": "#000042",
+  "logo_bg": "#cdc8df",
+  "logo_offset": {
+    "x": 58,
+    "y": 0
+  },
+  "promo_bg": "#38bc2f",
+  "promo_image": "/static/promos/current_promo.png",
+  "promo_link": "https://jitindustries.com/reverse-engineering-lp",
+  "promo_offset": {
+    "x": 389,
+    "y": 40
+  },
+  "promo_size": {
+    "height": 110,
+    "unit": "px",
+    "width": 1280
+  }
+}

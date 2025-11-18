@@ -1,6 +1,7 @@
 # system_monitor_qt.py
 # PyQt5 version of the system monitor, matching the layout and logic of the original Tkinter version
 
+
 from PyQt5.QtWidgets import QApplication, QWidget, QLabel, QVBoxLayout, QHBoxLayout, QPushButton, QFrame, QGridLayout
 from PyQt5.QtGui import QColor, QPalette
 from PyQt5.QtCore import Qt, QTimer
@@ -8,6 +9,7 @@ import subprocess
 import time
 import os
 import sys
+from email_toggle_handler import save_email_toggle_state, load_email_toggle_state
 
 PROCESS_LABELS = [
     "Excel Host Ready",
@@ -36,7 +38,7 @@ class SystemMonitorQt(QWidget):
 
     def __init__(self):
         super().__init__()
-        self.email_on = True  # Default to ON
+        self.email_on = load_email_toggle_state()  # Load persisted state
         self.setWindowTitle("System Monitor")
         self.setFixedSize(320, 420)
         self.status = [False] * len(PROCESS_LABELS)
@@ -89,6 +91,7 @@ class SystemMonitorQt(QWidget):
         self.email_on = not self.email_on
         color = "green" if self.email_on else "red"
         self.dots[self.email_dot_idx].set_color(color)
+        save_email_toggle_state(self.email_on)
 
     def mark_complete(self, index):
         if 0 <= index < len(self.dots):
@@ -140,40 +143,7 @@ class SystemMonitorQt(QWidget):
             self.dots[index].set_color("green")
             self.status[index] = True
 
-    def _refresh(self):
-        current_time = time.time()
-        elapsed = current_time - self.startup_time
-        # Check for test completion flag
-        if os.path.exists('/home/kw/Desktop/newcly_a/test_complete.flag'):
-            if not self.status[5]:  # Test Result Recorded not yet marked
-                self.mark_complete(5)
-                os.remove('/home/kw/Desktop/newcly_a/test_complete.flag')
-        # Startup sequence with delays
-        if self.startup_step == 0 and elapsed > 2:  # Excel Host Ready
-            self.mark_complete(0)
-            self.startup_step = 1
-        elif self.startup_step == 1 and elapsed > 4:  # Virtual Environment Started
-            self.mark_complete(1)
-            self.startup_step = 2
-        elif self.startup_step == 2 and elapsed > 6:  # Dashboard Running
-            try:
-                p = subprocess.Popen(['python3', 'autoproto.py'], cwd='/home/kw/Desktop/newcly_a')
-                self.processes.append(p)
-                self.mark_complete(2)
-            except:
-                pass
-            self.startup_step = 3
-        elif self.startup_step == 3 and elapsed > 8:  # Scanner Ready
-            try:
-                p = subprocess.Popen(['python3', 'scanner_gui.py'], cwd='/home/kw/Desktop/newcly_a')
-                self.processes.append(p)
-                self.mark_complete(3)
-            except:
-                pass
-            self.startup_step = 4
-        elif self.startup_step == 4 and elapsed > 10:  # Testing - removed auto trigger
-            # Testing only activates when barcode is scanned
-            self.startup_step = 5
+    
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

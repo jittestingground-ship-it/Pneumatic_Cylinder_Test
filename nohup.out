@@ -1,0 +1,359 @@
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 12:14:13] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 12:17:14] "HEAD /static/promos/current_promo.png HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 12:21:55] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Detected change in '/home/kw/Desktop/newcly_a/autoproto.py', reloading
+✅ Email sent successfully to kane@jitindustries.com for order J1113251401
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/autoproto.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/autoproto.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 12:32:39] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 12:38:44] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 12:38:44] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 12:38:44] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 12:38:44] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 12:38:44] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [16/Nov/2025 12:39:11] "POST /header_editor/upload_promo HTTP/1.1" 302 -
+127.0.0.1 - - [16/Nov/2025 12:39:11] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 12:39:11] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 12:39:11] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 12:39:11] "GET /static/promos/current_promo.png HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 12:40:06] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Detected change in '/home/kw/Desktop/newcly_a/autoproto.py', reloading
+✅ Email sent successfully to kane@jitindustries.com for order J1113251401
+✅ Email sent successfully to kane@jitindustries.com for order J1113251401
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/button_test.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 13:14:52] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 13:18:22] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 13:26:03] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 13:53:14] "POST /header_editor/upload_promo HTTP/1.1" 302 -
+127.0.0.1 - - [16/Nov/2025 13:53:14] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 13:53:14] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 13:53:14] "GET /static/promos/current_promo.png HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 13:53:14] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 14:16:46] "POST /header_editor/upload_promo HTTP/1.1" 302 -
+127.0.0.1 - - [16/Nov/2025 14:16:46] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:16:46] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 14:16:46] "GET /static/promos/current_promo.png HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:16:46] "GET /static/js/editor.js HTTP/1.1" 304 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:17:43] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:24:01] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:27:45] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:29:11] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:40:03] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+✅ Email sent successfully to kane@jitindustries.com for order J1113251401
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:41:45] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:44:22] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:49:35] "POST /header_editor/upload_promo HTTP/1.1" 302 -
+127.0.0.1 - - [16/Nov/2025 14:49:35] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:49:35] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 14:49:35] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 14:49:35] "GET /static/promos/current_promo.png HTTP/1.1" 200 -
+ * Serving Flask app 'autoproto'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.1.19:5050
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 14:50:22] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:51:31] "GET /details/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:51:31] "GET /static/css/details.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:51:33] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:51:33] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 14:53:33] "POST /send_email/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:53:58] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 14:53:58] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:02:01] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:02:01] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:02:30] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:02:30] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:02:56] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:02:56] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:04] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:04] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:04:05] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:05] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:04:05] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:05] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:04:05] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:05] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:04:06] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:06] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:04:06] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:04:06] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:05:11] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:05:11] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:06:41] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:06:41] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:06:42] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:06:42] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:07:29] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:07:29] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:07:31] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:07:31] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:07:32] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:07:32] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:07:32] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:07:32] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:07:47] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:07:47] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:09:02] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:09:02] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:09:51] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:09:51] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:10:10] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:10:10] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:11:21] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:11:21] "GET /static/css/report.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:11:23] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:11:23] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:11:31] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:11:31] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:11:32] "GET /report/J1113251401 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:11:32] "GET /static/css/report.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /static/js/editor.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:26:20] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:31:20] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 15:31:21] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:31:21] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 15:31:21] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+ * Detected change in '/home/kw/Desktop/newcly_a/system_monitor_qt.py', reloading
+✅ Email sent successfully to kane@jitindustries.com for order J1113251401
+DEBUG: order_id=J1113251401 all_sub_ids=['F001', 'F002', 'F003', 'F004', 'F005']
+✅ Email sent successfully to kane@jitindustries.com for order J1113251401
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/system_monitor_qt.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/header_editor_routes.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/system_monitor_qt.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+ * Detected change in '/home/kw/Desktop/newcly_a/system_monitor_qt.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 699-942-716
+127.0.0.1 - - [16/Nov/2025 16:52:10] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 16:52:10] "GET /static/css/editor.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 16:52:10] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 16:52:11] "GET /static/js/editor.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 16:52:11] "GET /static/Fonts/Outfit-VariableFont_wght.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 16:52:11] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [16/Nov/2025 16:56:06] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 16:56:06] "GET /static/css/editor.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 16:56:06] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 16:56:06] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 16:56:06] "GET /static/Fonts/Outfit-VariableFont_wght.ttf HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:13] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:13] "GET /static/css/editor.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:13] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:13] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:13] "GET /static/Fonts/Outfit-VariableFont_wght.ttf HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:15] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:16] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:34] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:05:34] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:34] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:34] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:34] "GET /static/Fonts/Outfit-VariableFont_wght.ttf HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:05:34] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [16/Nov/2025 17:05:37] "POST /header_editor/set_promo_link HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:55] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:55] "GET /static/css/editor.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:55] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:55] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:55] "GET /static/Fonts/Outfit-VariableFont_wght.ttf HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:56] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /static/js/editor.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /header_promotions_updater HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /static/css/editor.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /static/promos/current_promo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Nov/2025 17:06:57] "GET /static/js/editor.js HTTP/1.1" 304 -

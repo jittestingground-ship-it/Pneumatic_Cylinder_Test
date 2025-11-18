@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import sys
 import os
 import requests
-from find_external_drive import find_external_drive
+from autoproto import EXT_DRIVE
 
 # Get order ID from command-line argument
 if len(sys.argv) < 2:
@@ -13,9 +13,9 @@ ORDER_ID = sys.argv[1]
 REPORT_URL = f"http://localhost:5050/report/{ORDER_ID}"  # Replace ORDER_ID as needed
 EMAIL_PREVIEW_URL = f"http://localhost:5050/email_preview/{ORDER_ID}"  # Replace ORDER_ID as needed
 
-ext_drive = find_external_drive()
+ext_drive = EXT_DRIVE
 image_dir = os.path.join(ext_drive, "report_images")
-os.makedirs(image_dir, exist_ok=True)
+
 image_path = os.path.join(image_dir, f"{ORDER_ID}.png")
 
 with sync_playwright() as p:

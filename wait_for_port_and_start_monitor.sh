@@ -12,7 +12,7 @@ while true; do
     if timeout 1 bash -c "echo >/dev/tcp/localhost/$PORT" 2>/dev/null; then
         echo "Port $PORT is now available! Starting system monitor..."
         # Use system python (PyQt5 is installed system-wide)
-        python3 /home/kw/cyl_a/system_monitor_qt.py &
+        python3 /home/kw/Desktop/newcly_a/system_monitor_qt.py &
         echo "System monitor started!"
         exit 0
     fi

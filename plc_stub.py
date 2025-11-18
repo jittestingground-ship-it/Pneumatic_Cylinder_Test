@@ -1,5 +1,5 @@
 # Stub for PLC communication using pymodbus
-from pymodbus.client.sync import ModbusTcpClient
+from pymodbus.client import ModbusTcpClient
 
 def read_pressure_from_plc(ip, port=502):
     client = ModbusTcpClient(ip, port)

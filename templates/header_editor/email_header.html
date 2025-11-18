@@ -1,0 +1,34 @@
+
+{#
+<!-- email_header.html: Table-based, inline CSS, Outlook-safe, no scripts -->
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:pink;">
+  <tr>
+    <td width="50%" align="left" style="background:{{ config['logo_bg'] }}; vertical-align:middle;">
+      <a href="/">
+        <img src="/header_editor/static/images/logo.png" alt="Logo" style="display:block; margin-left:{{ config['logo_offset']['x'] }}px; margin-top:{{ config['logo_offset']['y'] }}px; width:120px; height:auto;">
+      </a>
+    </td>
+    <td width="50%" align="right" style="background:{{ config['promo_bg'] }}; vertical-align:middle;">
+      <a href="{{ config['promo_link'] }}" target="_blank">
+  <img src="{{ config['promo_image'] }}" alt="Promo" style="display:block; margin-right:{{ config['promo_offset']['x'] }}px; margin-top:{{ config['promo_offset']['y'] }}px; width:{{ config['promo_size']['width'] }}px; height:{{ config['promo_size']['height'] }}px;">
+      </a>
+    </td>
+  </tr>
+</table>
+<!-- End email_header.html -->
+#}
+
+
+
+<!-- NEW: Full-width promo image header -->
+<!-- Full-width promo header with attached image -->
+<table id="header-preview-table" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td align="center" style="padding:0; margin:0; width:100%; max-width:600px;">
+      <a href="{{ config['promo_link'] }}">
+  <img id="promo-img" src="{{ config['promo_image'] }}?v={{ (range(1000000)|random) }}" border="0">
+      </a>
+    </td>
+  </tr>
+</table>
+<!-- End email_header.html -->

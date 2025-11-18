@@ -16,66 +16,8 @@
     </style>
 </head>
 <body>
-    <div class="container">
-    <a href="{{ url_for('dashboard') }}" style="text-decoration:none;">
-        <button style="background:transparent; border:none; padding:4px 10px; cursor:pointer; margin-bottom:16px;">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="26" y1="16" x2="8" y2="16" stroke="#000042" stroke-width="4" stroke-linecap="round"/>
-                <polyline points="14,10 8,16 14,22" fill="none" stroke="#000042" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </button>
-    </a>
-    <img src="/report_image/{{ request.view_args['order_id'] }}.png" alt="Report Image" style="width:100%;max-width:600px;object-fit:contain;margin-bottom:20px;">
-        <div class="subject">{{ subject }}</div>
-        <div class="body">{{ body }}</div>
-        {% if chart_data and chart_data["timestamp"] %}
-        <div id="email_chart" class="chart"></div>
-        <script>
-            var traceA = {
-                x: {{ chart_data["timestamp"] }},
-                y: {{ chart_data["pressure_a"] }},
-                mode: 'lines',
-                name: 'Pressure A',
-                line: {color: '#9E2328'}
-            };
-            var traceB = {
-                x: {{ chart_data["timestamp"] }},
-                y: {{ chart_data["pressure_b"] }},
-                mode: 'lines',
-                name: 'Pressure B',
-                line: {color: '#000042'}
-            };
-            var layout = {
-                title: {text: 'Test Results Chart', x:0.5},
-                xaxis: {title: 'Time (s)', dtick: 5},
-                yaxis: {title: 'Pressure (psi)', range: [0, 120], dtick: 10}
-            };
-            Plotly.newPlot('email_chart', [traceA, traceB], layout, {responsive: true});
-        </script>
-        {% endif %}
-                <button class="btn" id="send-email-btn">Send Email</button>
-                <div id="email-status" class="status"></div>
-                <script>
-                document.getElementById('send-email-btn').onclick = function() {
-                    fetch('/send_email/{{ order_id }}', {method: 'POST'})
-                        .then(response => response.json())
-                        .then(data => {
-                            var statusDiv = document.getElementById('email-status');
-                            if (data.status && data.status !== "Error") {
-                                statusDiv.textContent = data.status;
-                                statusDiv.className = 'status sent';
-                            } else {
-                                statusDiv.textContent = data.error || data.status || 'Error sending email.';
-                                statusDiv.className = 'status failed';
-                            }
-                        })
-                        .catch(err => {
-                            var statusDiv = document.getElementById('email-status');
-                            statusDiv.textContent = 'Error: ' + err;
-                            statusDiv.className = 'status failed';
-                        });
-                };
-                </script>
+    <div style="width:100vw;max-width:100vw;margin:0;padding:0;">
+      <img src="/report_image/{{ request.view_args['order_id'] }}.png" alt="Report Image" style="width:100vw;max-width:100vw;height:auto;object-fit:cover;display:block;margin:0;padding:0;border:0;">
     </div>
 </body>
 </html>

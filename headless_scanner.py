@@ -8,12 +8,14 @@ from datetime import datetime
 from pymodbus.client import ModbusTcpClient
 import serial
 import threading
+from autoproto import find_external_drive
 
 # Find external drive
-def find_external_drive():
-    return "/home/kw/cyl_a"
-
 EXT_DRIVE = find_external_drive()
+if EXT_DRIVE is None:
+    print("Error: External drive not found")
+    exit(1)
+
 DATA_DIR = os.path.join(EXT_DRIVE, "test_data")
 if not os.path.exists(DATA_DIR):
     os.makedirs(DATA_DIR)
@@ -145,7 +147,7 @@ class HeadlessScanner:
                 self.log(f"✅ Saved: {file_path}")
                 
                 # Signal completion
-                with open('/home/kw/cyl_a/test_complete.flag', 'w') as f:
+                with open('/home/kw/Desktop/newcly_a/test_complete.flag', 'w') as f:
                     f.write(order_id)
                     
             else:
@@ -157,7 +159,7 @@ class HeadlessScanner:
             
     def run(self):
         """Main loop - scan barcodes and run tests"""
-    self.log("Scanner Running")
+        self.log("Scanner Running")
         while self.running:
             try:
                 # Check for barcode scan
